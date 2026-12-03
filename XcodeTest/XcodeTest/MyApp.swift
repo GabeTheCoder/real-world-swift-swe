@@ -5,7 +5,12 @@ import Combine
 // MARK: - Models
 
 struct User: Codable {
-    let name: String?
+    let token: String
+    let user: UserData
+}
+
+struct UserData: Codable {
+    let firstName: String
     let email: String
 }
 
@@ -157,8 +162,8 @@ struct HomeView: View {
                 .font(.largeTitle)
 
             VStack(alignment: .leading, spacing: 10) {
-                Text("Name: \(user.name ?? "N/A")")
-                Text("Email: \(user.email)")
+                Text("Name: \(user.user.firstName ?? "N/A")")
+                Text("Email: \(user.user.email)")
             }
             .font(.headline)
             .padding()
