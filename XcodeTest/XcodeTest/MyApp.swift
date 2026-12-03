@@ -1,6 +1,7 @@
 import SwiftUI
 import Foundation
 import Combine
+import AVFoundation
 
 // MARK: - Models
 
