@@ -9,7 +9,8 @@ import Observation
     
     func signIn(email: String, password: String) async throws(RequestError) {
         let request = SignInRequest(email: email, password: password)
-        user = try await request.result()
+        let response = try await request.result()
+        user = response.user
     }
 
 }
