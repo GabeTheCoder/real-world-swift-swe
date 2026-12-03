@@ -46,15 +46,42 @@ class AuthService: ObservableObject {
 
             let (data, response) = try await URLSession.shared.data(for: request)
 
-            guard let httpResponse = response as? HTTPURLResponse, (200...299).contains(httpResponse.statusCode) else {
+            guard let httpResponse = response as? HTTPURLResponse else {
                 throw URLError(.badServerResponse)
             }
+            
+            if !(200...299).contains(httpResponse.statusCode) {
+                // Try to see if the server returned an error message in the body
+                let errorString = String(data: data, encoding: .utf8) ?? "Unknown error"
+                throw NSError(domain: "AuthService", code: httpResponse.statusCode, userInfo: [NSLocalizedDescriptionKey: "Server error (\(httpResponse.statusCode)): \(errorString)"])
+            }
 
-            // Assuming the API returns the user object directly
+            // Attempt to decode the user object
             let user = try JSONDecoder().decode(User.self, from: data)
             
             await MainActor.run {
                 self.signedInUser = user
+                self.isLoading = false
+            }
+        } catch let decodingError as DecodingError {
+            // Log the error for debugging (in a real app, you might use a logging framework)
+            print("Decoding error: \(decodingError)")
+            let errorDescription: String
+            switch decodingError {
+            case .typeMismatch(let type, let context):
+                errorDescription = "Type mismatch for \(type): \(context.debugDescription)"
+            case .valueNotFound(let type, let context):
+                errorDescription = "Value not found for \(type): \(context.debugDescription)"
+            case .keyNotFound(let key, let context):
+                errorDescription = "Key '\(key.stringValue)' not found: \(context.debugDescription)"
+            case .dataCorrupted(let context):
+                errorDescription = "Data corrupted: \(context.debugDescription)"
+            @unknown default:
+                errorDescription = "Unknown decoding error"
+            }
+            
+            await MainActor.run {
+                self.errorMessage = "Data error: \(errorDescription)"
                 self.isLoading = false
             }
         } catch {
