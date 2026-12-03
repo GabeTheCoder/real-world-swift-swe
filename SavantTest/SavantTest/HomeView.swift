@@ -8,7 +8,7 @@ struct HomeView: View {
     var body: some View {
         VStack(spacing: 8) {
             if let user = viewModel.user {
-                Text(user.name).font(.title)
+                Text("\(user.firstName) \(user.lastName)").font(.title)
                 Text(user.email).font(.subheadline)
             } else {
                 Text("No user authenticated")
