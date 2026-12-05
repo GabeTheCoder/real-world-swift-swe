@@ -119,3 +119,5 @@ The difference in code quality tends to be most pronounced in rapidly evolving l
 ## Full Demo
 
 Here's the full recording of what the Savant harness generated. A few quality of life things like streaming and MLX KV cache optimizations are still WIP, so it's likely slower than optimal.
+
+[Demo](https://github.com/GabeTheCoder/real-world-swift-swe/blob/main/savant_full.mp4)
