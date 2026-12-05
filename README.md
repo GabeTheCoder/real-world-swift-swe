@@ -36,7 +36,7 @@ At the moment, the tests consist of some real world Swift development tasks with
 
 First, we run the prompt to build the sign in and home screens. With the exception of missing a Combine import, it ran as expected.
 
-[]()
+<img width="1259" height="713" alt="xcode_1" src="https://github.com/user-attachments/assets/c5eb84a4-a3c0-4c98-87bd-4a0be3f83c03" />
 
 However, the model generated a lot of legacy state management code using `@Published`, `@ObservedObject`, and `@StateObject`. Additionally, the network request and overall code quality seems a bit messy.
 
@@ -48,7 +48,7 @@ Now we'll run the code. As expected, the network request fails. We tried prompti
 
 [Code (Attempt 1)](https://)
 
-[]()
+<img width="1263" height="803" alt="xcode_2" src="https://github.com/user-attachments/assets/de318871-ffd1-4e75-84c0-a952407b5369" />
 
 We then ran the code again and tried prompting the agent to fix the error a few more times, once with the exact error from the network request. It just resulted in the agent changing the user fields to be optional.
 
@@ -66,7 +66,7 @@ Next we'll try the camera view prompt. The first time, it seemed to loop for a b
 
 We then tried using the same Gemma model outside of Xcode, since we couldn't get it to write anything we could evaluate.
 
-[]()
+<img width="1259" height="742" alt="xcode_3" src="https://github.com/user-attachments/assets/19fbdb99-2646-40c2-9da4-a30bcd249281" />
 
 The code generated from that crashed on home view launch, had legacy API usage, and did not adopt the latest concurrency patterns. Even frontier models often struggle with specialized knowledge like iOS specific frameworks, so this was reasonably expected on a 26B MoE model.
 
@@ -78,7 +78,7 @@ This time, we'll try the same tests using the Savant orchestration layer with de
 
 First, we'll prompt the Savant harness to build the sign in and home screens as before. When the orchestrator starts, you see the graph on the right choosing the best expert for the job.
 
-[]()
+https://github.com/user-attachments/assets/c9d34178-5650-42da-a3e7-1084b39d5a42
 
 Deep expertise graphs aren't just useful for reference text. They can hold opinionated patterns, deterministic code, and large amounts of deep domain knowledge without blowing up the LLM context.
 
@@ -90,13 +90,13 @@ You might have noticed that the agents found a pattern in it's library for API r
 
 Next, we'll run the app on the simulator using a shell script that pipes it's output back to the Savant harness since we aren't integrated with the Apple toolchain yet. As expected, the network request does not work. When the app finishes running, the orchestrator finds the best expert and tells it to resolve the issue.
 
-[]()
+https://github.com/user-attachments/assets/f45b74bc-9197-4680-bb67-b4e5c255256e
 
 It identified the issue and updated the data model even though we did not explicitly give it the schema. There was one error which was a missed rename in the SwiftUI view. This could likely be detected and fixed though with compiler integration.
 
 [Code (Attempt 1)](https://)
 
-[]()
+https://github.com/user-attachments/assets/01346636-04c8-4976-ba0d-6b649026c9e8
 
 After changing that, the app runs and works as expected. We're able to sign in and see the home view.
 
@@ -106,11 +106,11 @@ After changing that, the app runs and works as expected. We're able to sign in a
 
 Finally, let's try the camera test. The orchestration layer delegated it to the iOS media specialist, and the result was much closer to how an experienced iOS engineer would approach it.
 
-[]()
+https://github.com/user-attachments/assets/550819e2-3091-42d1-8e45-9bc97243e2f8
 
 The deep expertise graph helped the agent write code that not only ran on the first try, but produced much cleaner code and followed the latest concurrency conventions and state management patterns.
 
-[]()
+<img width="1440" height="745" alt="Screenshot 2026-12-05 at 7 41 11 AM" src="https://github.com/user-attachments/assets/5bb13b6b-c52f-486c-8c8f-e5ae1c581911" />
 
 The difference in code quality tends to be most pronounced in rapidly evolving languages like Swift.
 
