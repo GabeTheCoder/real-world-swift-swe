@@ -40,29 +40,29 @@ First, we run the prompt to build the sign in and home screens. With the excepti
 
 However, the model generated a lot of legacy state management code using `@Published`, `@ObservedObject`, and `@StateObject`. Additionally, the network request and overall code quality seems a bit messy.
 
-[Code](https://)
+[Code](https://github.com/GabeTheCoder/real-world-swift-swe/commit/2e5b7bc63bebe0df51d8a1a7b6b6e544b9e894cb)
 
 ### Test 02
 
 Now we'll run the code. As expected, the network request fails. We tried prompting the agent to fix the error, and it added error handling which was good.
 
-[Code (Attempt 1)](https://)
+[Code (Attempt 1)](https://github.com/GabeTheCoder/real-world-swift-swe/commit/8c97e0f486121331847ac5ef170add48900b0c43)
 
 <img width="1263" height="803" alt="xcode_2" src="https://github.com/user-attachments/assets/de318871-ffd1-4e75-84c0-a952407b5369" />
 
 We then ran the code again and tried prompting the agent to fix the error a few more times, once with the exact error from the network request. It just resulted in the agent changing the user fields to be optional.
 
-[Code (Attempt 2)](https://)
+[Code (Attempt 2)](https://github.com/GabeTheCoder/real-world-swift-swe/commit/34716179a0956f2dce2115813855ccadf36f70de)
 
 Resolving this required manually changing the data models.
 
-[Code (Manual Fix)](https://)
+[Code (Manual Fix)](https://github.com/GabeTheCoder/real-world-swift-swe/commit/95bb6783905a051227ff0e34dd44b29897504769)
 
 ### Test 03
 
 Next we'll try the camera view prompt. The first time, it seemed to loop for a bit and then didn't output any code. We tried again in a new conversation, but that just added an import and failed to write the camera code itself.
 
-[Code (Attempt 1)](https://)
+[Code (Attempt 1)](https://github.com/GabeTheCoder/real-world-swift-swe/commit/324685cf928799820fef76293390ddd94f9c43a0)
 
 We then tried using the same Gemma model outside of Xcode, since we couldn't get it to write anything we could evaluate.
 
@@ -84,7 +84,7 @@ Deep expertise graphs aren't just useful for reference text. They can hold opini
 
 You might have noticed that the agents found a pattern in it's library for API requests and leveraged the provided utilities to write clean and reliable MVVM code.
 
-[Code](https://)
+[Code](https://github.com/GabeTheCoder/real-world-swift-swe/commit/7a20e351d3447a64326b015867b7686e2a09f89e)
 
 ### Test 02
 
@@ -94,13 +94,13 @@ https://github.com/user-attachments/assets/f45b74bc-9197-4680-bb67-b4e5c255256e
 
 It identified the issue and updated the data model even though we did not explicitly give it the schema. There was one error which was a missed rename in the SwiftUI view. This could likely be detected and fixed though with compiler integration.
 
-[Code (Attempt 1)](https://)
+[Code (Attempt 1)](https://github.com/GabeTheCoder/real-world-swift-swe/commit/c9f1f4581f313de73c9a180526b369a360128bac)
 
 https://github.com/user-attachments/assets/01346636-04c8-4976-ba0d-6b649026c9e8
 
 After changing that, the app runs and works as expected. We're able to sign in and see the home view.
 
-[Code (Manual Fix)](https://)
+[Code (Manual Fix)](https://github.com/GabeTheCoder/real-world-swift-swe/commit/172160a5c5af77f922b91eb10bdecbd06f1fc215)
 
 ### Test 03
 
@@ -114,7 +114,7 @@ The deep expertise graph helped the agent write code that not only ran on the fi
 
 The difference in code quality tends to be most pronounced in rapidly evolving languages like Swift.
 
-[Code](https://)
+[Code](https://github.com/GabeTheCoder/real-world-swift-swe/commit/784e9cede7f80a4030cc7e4d9c454650dc324604)
 
 ## Full Demo
 
